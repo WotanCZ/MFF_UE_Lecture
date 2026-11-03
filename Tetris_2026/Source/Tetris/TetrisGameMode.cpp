@@ -3,6 +3,10 @@
 
 #include "TetrisGameMode.h"
 
+#include "Kismet/GameplayStatics.h"
+#include "TetrisPlayer.h"
+
+
 void ATetrisGameMode::BeginPlay()
 {
 	Super::BeginPlay();
@@ -28,4 +32,19 @@ void ATetrisGameMode::BeginPlay()
 			Board.Emplace(SpawnedBlock);
 		}
 	}
+
+	if (UWorld* World = GetWorld())
+	{
+		if (ATetrisPlayer* PlayerPawn = Cast<ATetrisPlayer>(
+			UGameplayStatics::GetPlayerPawn(World, 0)))
+		{
+			PlayerPawn->OnGameInputRequested.BindUObject(
+				this, &ATetrisGameMode::ProcessPlayerInput);
+		}
+	}
+}
+
+void ATetrisGameMode::ProcessPlayerInput(EInputActionType InputType)
+{
+	UE_LOG(LogTemp, Warning, TEXT("GameMode - Rotate"));
 }

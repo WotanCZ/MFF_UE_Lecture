@@ -5,6 +5,9 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "TetrisBlock.h"
+
+#include "InputActionTypes.h"
+
 #include "TetrisGameMode.generated.h"
 
 /**
@@ -17,6 +20,9 @@ class TETRIS_API ATetrisGameMode : public AGameModeBase
 
 protected:
 	virtual void BeginPlay() override;
+
+private:
+	void ProcessPlayerInput(EInputActionType InputType);
 	
 public:
 	UPROPERTY(EditAnywhere)
